@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Dashboard - SmartWaste AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Add Arabic Font support */
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+
+        :root[dir="rtl"] * {
+            font-family: 'Cairo', 'Inter', sans-serif;
+        }
+
+        /* Adjustments for RTL */
+        :root[dir="rtl"] .sidebar {
+            border-right: none;
+            border-left: 1px solid var(--glass-border);
+        }
+
+        :root[dir="rtl"] .metric-card::before {
+            left: auto;
+            right: 0;
+        }
+
+        :root[dir="rtl"] .ai-btn {
+            margin-left: 0;
+            margin-right: auto;
+        }
+
+        :root[dir="rtl"] .chart-title i {
+            margin-left: 0.5rem;
+        }
+
+        :root[dir="rtl"] .nav-link i {
+            margin-left: 0.5rem;
+        }
+
+        /* Lang Button Style */
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            margin-left: 1rem;
+        }
+
+        :root[dir="rtl"] .lang-btn {
+            margin-left: 0;
+            margin-right: 1rem;
+        }
+
+        .lang-btn:hover {
+            background: rgba(0, 255, 157, 0.1);
+            color: var(--neon-green);
+        }
+
+        :root {
+            /* Palette: Dark Cyberpunk / SaaS */
+            --bg-dark: #0f111a;
+            --sidebar-bg: #151925;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --neon-green: #00ff9d;
+            --neon-blue: #00d2ff;
+            --neon-purple: #bd00ff;
+            --text-main: #ffffff;
+            --text-muted: #8b9bb4;
+            --card-radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(0, 255, 157, 0.03) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(189, 0, 255, 0.03) 0%, transparent 40%);
+            color: var(--text-main);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Utility: Glassmorphism */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--card-radius);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .glow-text {
+            text-shadow: 0 0 10px rgba(0, 255, 157, 0.5);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+            z-index: 10;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo i {
+            color: var(--neon-green);
+            text-shadow: 0 0 12px var(--neon-green);
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(0, 255, 157, 0.1);
+            color: var(--neon-green);
+            /* border-left: 3px solid var(--neon-green); */
+            box-shadow: 0 0 15px rgba(0, 255, 157, 0.05);
+            /* Subtle inner glow */
+        }
+
+        .nav-link i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .logout-btn {
+            margin-top: auto;
+            color: #ff4757;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 71, 87, 0.1);
+            color: #ff6b81;
+        }
+
+        /* Main Content */
+        .main {
+            flex: 1;
+            padding: 2rem 3rem;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .welcome-text h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .welcome-text p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .user-pill {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-green), var(--neon-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #000;
+            font-size: 0.85rem;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            /* Rows: Cards, Chart, AI */
+            gap: 1.5rem;
+            height: calc(100% - 100px);
+            /* Approx height minus header */
+        }
+
+        /* Top Row: Metrics */
+        .metrics-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .metric-card {
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Glow effect for cards */
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--neon-green);
+            box-shadow: 0 0 10px var(--neon-green);
+            opacity: 0.8;
+        }
+
+        .metric-card.warning::before {
+            background: var(--neon-purple);
+            /* Or orange/red for critical */
+            box-shadow: 0 0 10px var(--neon-purple);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-title {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .card-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            font-family: 'Space Grotesk', sans-serif;
+            background: linear-gradient(90deg, #fff, #e0e0e0);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card-trend {
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .trend-up {
+            color: #ff5b5b;
+            text-shadow: 0 0 5px rgba(255, 91, 91, 0.3);
+        }
+
+        /* Loss up = bad */
+        .trend-down {
+            color: var(--neon-green);
+            text-shadow: 0 0 5px rgba(0, 255, 157, 0.3);
+        }
+
+        /* Ratio down = good */
+
+        /* Middle Row: Chart */
+        .chart-container {
+            padding: 1.5rem;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .chart-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .chart-title i {
+            color: var(--neon-green);
+        }
+
+        .time-filters {
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 4px;
+            border-radius: 8px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        /* Bottom Row: AI Recommendation */
+        .ai-card {
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            background: linear-gradient(135deg, rgba(0, 255, 157, 0.05), rgba(0, 210, 255, 0.05));
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.05);
+        }
+
+        .ai-icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: rgba(0, 255, 157, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neon-green);
+            font-size: 1.8rem;
+            box-shadow: 0 0 15px rgba(0, 255, 157, 0.2);
+        }
+
+        .ai-text h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            background: linear-gradient(90deg, var(--neon-green), var(--neon-blue));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .ai-text p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .ai-btn {
+            margin-left: auto;
+            background: linear-gradient(90deg, var(--neon-green), #00b894);
+            color: #000;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 255, 157, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .ai-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(0, 255, 157, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .metrics-row {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-grid {
+                grid-template-rows: auto auto auto;
+            }
+
+            .ai-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .ai-btn {
+                margin-left: 0;
+                width: 100%;
+            }
+        }
+
+        /* Form Styles */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-label {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .form-input {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 0.75rem;
+            border-radius: 8px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            border-color: var(--neon-green);
+            box-shadow: 0 0 10px rgba(0, 255, 157, 0.1);
+        }
+
+        /* Table Styles */
+        .stock-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .stock-table th,
+        .stock-table td {
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .stock-table th {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .stock-table td {
+            color: white;
+        }
+
+        .stock-table tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <a href="index.html" class="logo" style="text-decoration: none;">
+            <i class="fas fa-cube"></i> SmartWaste
+        </a>
+        <nav class="nav-menu">
+            <a href="#" class="nav-link active" data-i18n="dash_nav_dashboard" onclick="showSection('dashboard')">
+                <i class="fas fa-chart-pie"></i> Dashboard
+            </a>
+            <a href="#" class="nav-link" data-i18n="dash_nav_stock" onclick="showSection('stock')">
+                <i class="fas fa-boxes"></i> Stock
+            </a>
+            <a href="#" class="nav-link active" data-i18n="dash_nav_dashboard" onclick="showSection('Raport')">
+                <i class="fas fa-chart-pie"></i> Raport
+            </a>
+            <a href="#" class="nav-link" data-i18n="dash_nav_reports" onclick="showSection('reports')">
+                <i class="fas fa-file-alt"></i> Reports
+            </a>
+            <a href="#" class="nav-link" data-i18n="dash_nav_operations">
+                <i class="fas fa-layer-group"></i> Operations
+            </a>
+            <a href="#" class="nav-link" data-i18n="dash_nav_settings">
+                <i class="fas fa-sliders-h"></i> Settings
+            </a>
+
+            <a href="index.html" class="nav-link logout-btn" data-i18n="dash_nav_logout">
+                <i class="fas fa-power-off"></i> Logout
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <header>
+            <div class="welcome-text">
+                <h1 data-i18n="dash_header_title">Dashboard Overview</h1>
+                <p data-i18n="dash_header_desc">Real-time analytics & waste reduction insights.</p>
+            </div>
+            <div style="display: flex; align-items: center;">
+
+                <div class="user-pill">
+                    <span style="font-size: 0.9rem;" data-i18n="dash_header_admin">Admin Access</span>
+                    <div class="avatar">AU</div>
+                </div>
+            </div>
+        </header>
+
+        <div id="dashboard-section" class="active-section">
+            <div class="dashboard-grid">
+
+                <!-- Top Row: Metrics -->
+                <div class="metrics-row">
+                    <!-- Card 1 -->
+                    <div class="metric-card glass-panel">
+                        <div class="card-header">
+                            <span class="card-title" data-i18n="metric_loss">Monthly Loss (MAD)</span>
+                            <i class="fas fa-wallet" style="color: var(--neon-purple);"></i>
+                        </div>
+                        <div class="card-value">12,450</div>
+                        <div class="card-trend trend-up">
+                            <i class="fas fa-arrow-up"></i> <span data-i18n="metric_loss_trend">2.4% vs last week</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="metric-card glass-panel">
+                        <div class="card-header">
+                            <span class="card-title" data-i18n="metric_ratio">Waste Ratio %</span>
+                            <i class="fas fa-recycle" style="color: var(--neon-green);"></i>
+                        </div>
+                        <div class="card-value">15.8%</div>
+                        <div class="card-trend trend-down">
+                            <i class="fas fa-arrow-down"></i> <span data-i18n="metric_ratio_trend">1.2% efficiency
+                                gain</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="metric-card glass-panel warning">
+                        <div class="card-header">
+                            <span class="card-title" data-i18n="metric_critical">Critical Item</span>
+                            <i class="fas fa-exclamation-triangle" style="color: var(--warning);"></i>
+                        </div>
+                        <div class="card-value" style="font-size: 1.8rem; padding-top: 0.4rem;">Tomatoes</div>
+                        <div class="card-trend" style="color: #ffb547;" data-i18n="metric_critical_trend">
+                            High spoilage rate detected
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle Row: Chart -->
+                <div class="chart-container glass-panel">
+                    <div class="chart-header">
+                        <div class="chart-title">
+                            <i class="fas fa-chart-line"></i>
+                            <span data-i18n="chart_title">Waste Trend Analysis</span>
+                        </div>
+                        <div class="time-filters">
+                            <button class="filter-btn active" data-i18n="chart_weekly">Weekly</button>
+                            <button class="filter-btn" data-i18n="chart_monthly">Monthly</button>
+                            <button class="filter-btn" data-i18n="chart_yearly">Yearly</button>
+                        </div>
+                    </div>
+                    <!-- Canvas wrapper for sizing -->
+                    <div style="flex: 1; position: relative; min-height: 300px;">
+                        <canvas id="wasteChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Bottom Row: AI Recommendation -->
+                <div class="ai-card glass-panel">
+                    <div class="ai-icon-box">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="ai-text">
+                        <h3 data-i18n="ai_title">AI Smart Recommendation</h3>
+                        <p data-i18n="ai_desc">Analysis suggests <strong style="color: #fff;">Fish production</strong>
+                            exceeds demand. Reduce by <strong>20%</strong> tomorrow to prevent projected waste.</p>
+                    </div>
+                    <button class="ai-btn">
+                        <i class="fas fa-magic"></i> <span data-i18n="ai_btn">Apply Optimization</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="stock-section" style="display: none;">
+            <div class="glass-panel" style="padding: 2rem; margin-bottom: 2rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <div>
+                        <h2 style="font-size: 1.5rem; color: var(--neon-green);">Stock Inventory Entry</h2>
+                        <p style="color: var(--text-muted);">Enter new items into the SmartWaste system.</p>
+                    </div>
+                    <button class="ai-btn" form="stock-form">
+                        <i class="fas fa-plus"></i> Add to Stock
+                    </button>
+                </div>
+
+                <form id="stock-form">
+                    <!-- 1. Product Information -->
+                    <div style="margin-bottom: 2rem;">
+                        <h3
+                            style="color: var(--neon-blue); margin-bottom: 1rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;">
+                            <i class="fas fa-box"></i> 1. Product Information
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Item Name</label>
+                                <input type="text" id="stock-name" class="form-input" placeholder="e.g. Salmon Fillet"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Category</label>
+                                <select id="stock-category" class="form-input">
+                                    <option>Meat & Poultry</option>
+                                    <option>Seafood</option>
+                                    <option>Produce</option>
+                                    <option>Dairy</option>
+                                    <option>Dry Goods</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">SKU / Product ID</label>
+                                <input type="text" id="stock-sku" class="form-input" placeholder="e.g. SLM-001">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Unit of Measure</label>
+                                <select id="stock-uom" class="form-input">
+                                    <option>Kg</option>
+                                    <option>Liters</option>
+                                    <option>Units</option>
+                                    <option>Crates</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Supplier & Procurement -->
+                    <div style="margin-bottom: 2rem;">
+                        <h3
+                            style="color: var(--neon-blue); margin-bottom: 1rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;">
+                            <i class="fas fa-truck"></i> 2. Supplier & Procurement
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Supplier Name</label>
+                                <input type="text" id="stock-supplier" class="form-input"
+                                    placeholder="e.g. OceanCatch Ltd">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Unit Cost (MAD)</label>
+                                <input type="number" id="stock-cost" class="form-input" placeholder="0.00">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Lead Time (Days)</label>
+                                <input type="number" id="stock-lead-time" class="form-input" placeholder="e.g. 2">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Min Order Qty (MOQ)</label>
+                                <input type="number" id="stock-moq" class="form-input" placeholder="e.g. 5">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Receiving & Expiry -->
+                    <div style="margin-bottom: 2rem;">
+                        <h3
+                            style="color: var(--neon-blue); margin-bottom: 1rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;">
+                            <i class="fas fa-calendar-alt"></i> 3. Receiving & Expiry
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Quantity Received</label>
+                                <input type="number" id="stock-qty" class="form-input" placeholder="0">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Delivery Date</label>
+                                <input type="date" id="stock-delivery-date" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Expiry Date <i class="fas fa-exclamation-circle"
+                                        style="color: var(--neon-purple);" title="High Risk Alert"></i></label>
+                                <input type="date" id="stock-expiry" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Batch Number</label>
+                                <input type="text" id="stock-batch" class="form-input" placeholder="e.g. B-2023-X">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Storage & Usage -->
+                    <div style="margin-bottom: 1rem;">
+                        <h3
+                            style="color: var(--neon-blue); margin-bottom: 1rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;">
+                            <i class="fas fa-warehouse"></i> 4. Storage & Usage
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Storage Type</label>
+                                <select id="stock-storage" class="form-input">
+                                    <option>Chilled / Fridge</option>
+                                    <option>Frozen</option>
+                                    <option>Ambient / Dry</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Current Stock Level</label>
+                                <input type="number" id="stock-level" class="form-input" placeholder="Current count">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Reorder Point</label>
+                                <input type="number" id="stock-reorder" class="form-input" placeholder="Alert at...">
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </div>
+
+
+        </form>
+        </div>
+
+        <!-- Current Stock Table -->
+        <div class="glass-panel" style="padding: 2rem;">
+            <h3 style="color: var(--text-main); margin-bottom: 1rem;">Current Stock Overview</h3>
+            <div style="overflow-x: auto;">
+                <table class="stock-table">
+                    <thead>
+                        <tr>
+                            <th>Item Name</th>
+                            <th>Category</th>
+                            <th>Stock Level</th>
+                            <th>Expiry</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stock-table-body">
+                        <tr>
+                            <td>Tomatoes</td>
+                            <td>Produce</td>
+                            <td>15 kg</td>
+                            <td style="color: var(--neon-purple);">2 Days</td>
+                            <td><span style="color: #ffb547;">Low</span></td>
+                        </tr>
+                        <tr>
+                            <td>Chicken Breast</td>
+                            <td>Meat & Poultry</td>
+                            <td>40 kg</td>
+                            <td>5 Days</td>
+                            <td><span style="color: var(--neon-green);">Good</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        </div>
+
+        <!-- Reports Section -->
+        <div id="reports-section" style="display: none;">
+            <div class="glass-panel" style="padding: 2rem; margin-bottom: 2rem;">
+                <h2 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--neon-blue);">Stock Activity Report</h2>
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                    <div class="glass-panel" style="background: rgba(0,255,157,0.05); text-align: center;">
+                        <h4 style="color: var(--text-muted);">Total Items Added</h4>
+                        <div id="report-total-items"
+                            style="font-size: 2rem; color: var(--neon-green); font-weight: bold;">0</div>
+                    </div>
+                    <div class="glass-panel" style="background: rgba(188, 19, 254, 0.05); text-align: center;">
+                        <h4 style="color: var(--text-muted);">Last Entry</h4>
+                        <div id="report-last-entry" style="font-size: 1.2rem; color: var(--neon-purple);">None</div>
+                    </div>
+                </div>
+
+                <div class="glass-panel">
+                    <h3 style="color: var(--text-main); margin-bottom: 1rem;">Detailed Log</h3>
+                    <div style="overflow-x: auto;">
+                        <table class="stock-table">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Item Name</th>
+                                    <th>Category</th>
+                                    <th>Supplier</th>
+                                    <th>Qty & Cost</th>
+                                    <th>Total Value</th>
+                                    <th>Expiry</th>
+                                </tr>
+                            </thead>
+                            <tbody id="report-table-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // Section Switching Logic
+            function showSection(sectionId) {
+                // Hide all sections
+                document.getElementById('dashboard-section').style.display = 'none';
+                document.getElementById('stock-section').style.display = 'none';
+                document.getElementById('reports-section').style.display = 'none';
+
+                // Handle 'Raport' as alias for 'reports'
+                let targetId = sectionId;
+                if (sectionId === 'Raport') {
+                    targetId = 'reports';
+                }
+
+                // Show target section
+                const targetEl = document.getElementById(targetId + '-section');
+                if (targetEl) {
+                    targetEl.style.display = 'block';
+                }
+
+                // Update Nav State
+                document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+                // Find the link that triggered this
+                if (event && event.target) {
+                    const link = event.target.closest('.nav-link');
+                    if (link) link.classList.add('active');
+                }
+
+                // If opening reports/Raport, refresh the view
+                if (targetId === 'reports') {
+                    updateTables();
+                }
+            }
+
+            // Chart Configuration
+            const ctx = document.getElementById('wasteChart').getContext('2d');
+
+            // Create Gradient
+            const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, 'rgba(0, 255, 157, 0.4)');
+            gradient.addColorStop(1, 'rgba(0, 255, 157, 0)');
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Diff (kg)',
+                        data: [65, 59, 80, 55, 40, 50, 45],
+                        borderColor: '#00ff9d',
+                        backgroundColor: gradient,
+                        borderWidth: 3,
+                        pointBackgroundColor: '#0f111a',
+                        pointBorderColor: '#00ff9d',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        pointHoverRadius: 8,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(21, 25, 37, 0.9)',
+                            titleColor: '#fff',
+                            bodyColor: '#00ff9d',
+                            borderColor: 'rgba(255,255,255,0.1)',
+                            borderWidth: 1,
+                            padding: 12,
+                            displayColors: false,
+                            cornerRadius: 8
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.03)' },
+                            ticks: { color: '#8b9bb4', font: { family: 'Inter' } }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(255, 255, 255, 0.03)' },
+                            ticks: { color: '#8b9bb4', font: { family: 'Inter' } }
+                        }
+                    },
+                    interaction: {
+                        intersect: false,
+                        mode: 'index'
+                    }
+                }
+            });
+
+            // Add glow effect to chart line manually via shadowBlur if needed, 
+            // but Chart.js defaults don't support shadow on line easily without plugins.
+            // The gradient fill and neon border color do most of the heavy lifting.
+            // Mock Stock Form Submission
+            // Store items globally with Persistence
+            let stockItems = JSON.parse(localStorage.getItem('smartwaste_stock')) || [];
+
+            // Initialize Tables on Load
+            document.addEventListener('DOMContentLoaded', () => {
+                updateTables(); // Render existing items
+            });
+
+            // Unified Render Function
+            function updateTables() {
+                const stockBody = document.getElementById('stock-table-body');
+                const reportBody = document.getElementById('report-table-body');
+
+                if (stockBody) stockBody.innerHTML = '';
+                if (reportBody) reportBody.innerHTML = '';
+
+                // Recent items for Stock View (Limit 5)
+                const recentItems = stockItems.slice().reverse().slice(0, 5);
+
+                recentItems.forEach(item => {
+                    const row = `<tr>
+                        <td>${item.name}</td>
+                        <td>${item.category}</td>
+                        <td>${item.qty} ${item.uom || ''}</td>
+                        <td>${item.expiry}</td>
+                        <td><span style="color: var(--neon-green);">Saved</span></td>
+                    </tr>`;
+                    if (stockBody) stockBody.innerHTML += row;
+                });
+
+                // All items for Report View
+                if (reportBody) {
+                    stockItems.slice().reverse().forEach(item => {
+                        // Handle legacy data gracefully
+                        const safeSupplier = item.supplier || '-';
+                        const safeCost = item.cost || '0.00';
+                        const safeTotal = item.totalValue || '0.00';
+                        const safeUom = item.uom || '';
+
+                        const row = `<tr>
+                            <td style="font-size: 0.85rem; color: var(--text-muted);">${item.time}</td>
+                            <td style="font-weight: 500; color: #fff;">${item.name}</td>
+                            <td>${item.category}</td>
+                            <td>${safeSupplier}</td>
+                            <td>${item.qty} ${safeUom} <span style="color: var(--text-muted); font-size: 0.8em;">@ ${safeCost}</span></td>
+                            <td style="color: var(--neon-green);">${safeTotal} MAD</td>
+                            <td style="color: #ff6b81;">${item.expiry}</td>
+                        </tr>`;
+                        reportBody.innerHTML += row;
+                    });
+                }
+
+                // Update Counters
+                const totalEl = document.getElementById('report-total-items');
+                if (totalEl) totalEl.innerText = stockItems.length;
+
+                const lastEl = document.getElementById('report-last-entry');
+                if (lastEl && stockItems.length > 0) {
+                    lastEl.innerText = stockItems[stockItems.length - 1].name;
+                }
+            }
+
+            // Stock Form Submission
+            document.getElementById('stock-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // Get values using IDs
+                const name = document.getElementById('stock-name').value;
+                const category = document.getElementById('stock-category').value;
+                const sku = document.getElementById('stock-sku').value || '-';
+                const uom = document.getElementById('stock-uom').value;
+                const supplier = document.getElementById('stock-supplier').value || '-';
+                const cost = parseFloat(document.getElementById('stock-cost').value) || 0;
+                const leadTime = document.getElementById('stock-lead-time').value || '-';
+                const moq = document.getElementById('stock-moq').value || '-';
+                const quantity = parseFloat(document.getElementById('stock-qty').value);
+                const deliveryDate = document.getElementById('stock-delivery-date').value || '-';
+                const expiry = document.getElementById('stock-expiry').value;
+                const batch = document.getElementById('stock-batch').value || '-';
+                const storage = document.getElementById('stock-storage').value;
+                const currentLevel = document.getElementById('stock-level').value || '-';
+                const reorderPoint = document.getElementById('stock-reorder').value || '-';
+
+                if (!name || !quantity || !expiry) {
+                    alert('Please fill in Name, Quantity, and Expiry Date.');
+                    return;
+                }
+
+                // Calculate Total Value
+                const totalValue = (quantity * cost).toFixed(2);
+
+                const newItem = {
+                    name,
+                    category,
+                    sku,
+                    uom,
+                    supplier,
+                    cost: cost.toFixed(2),
+                    leadTime,
+                    moq,
+                    qty: quantity,
+                    deliveryDate,
+                    expiry,
+                    batch,
+                    storage,
+                    stockLevel: currentLevel,
+                    reorderPoint,
+                    totalValue,
+                    time: new Date().toLocaleString()
+                };
+
+                // Add to global array
+                stockItems.push(newItem);
+
+                // Save to LocalStorage
+                localStorage.setItem('smartwaste_stock', JSON.stringify(stockItems));
+
+                // Update UI
+                updateTables();
+
+                this.reset();
+                alert('Item saved to stock!');
+            });
+        </script>
+</body>
+
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartWaste AI - Revolutionizing Waste Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="light-mode">
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-recycle"></i> SmartWaste AI
+            </a>
+            <ul class="nav-links">
+                <li><a href="#features" data-i18n="nav_features">Features</a></li>
+                <li><a href="#how-it-works" data-i18n="nav_how_it_works">How it Works</a></li>
+                <li><a href="#dashboard" data-i18n="nav_dashboard">Dashboard</a></li>
+                <li><a href="#testimonials" data-i18n="nav_testimonials">Testimonials</a></li>
+                <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
+            </ul>
+            <div class="nav-actions">
+
+                <button id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="auth.html" class="btn btn-secondary"
+                    style="border: none; color: var(--text-color); margin-right: 0.5rem;"
+                    data-i18n="nav_login">Login</a>
+                <a href="auth.html?tab=signup" class="btn btn-primary glow-effect" data-i18n="nav_signup">Sign Up</a>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero">
+        <div class="container hero-container">
+            <div class="hero-content fade-in">
+                <h1 data-i18n="hero_title">Revolutionizing Waste Management through <span class="highlight">Artificial
+                        Intelligence</span></h1>
+                <p data-i18n="hero_desc">Real-time sorting, predictive logistics, and carbon footprint tracking for a
+                    sustainable future.</p>
+                <div class="hero-buttons">
+
+                    <a href="auth.html?tab=signup" class="btn btn-primary glow-effect" data-i18n="hero_cta">Get
+                        Started</a>
+                </div>
+            </div>
+            <div class="hero-visual fade-in">
+                <!-- CSS 3D Illustration Placeholder -->
+                <div class="smart-bin-container">
+                    <div class="bin-lid"></div>
+                    <div class="bin-body">
+                        <div class="sensor-light"></div>
+                        <div class="recycle-symbol"><i class="fas fa-recycle"></i></div>
+                        <div class="trash-level">
+                            <div class="level-fill"></div>
+                        </div>
+                    </div>
+                    <div class="bin-shadow"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section id="features" class="section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 data-i18n="section_features_title">Why SmartWaste AI?</h2>
+                <p data-i18n="section_features_desc">Advanced technology for a cleaner planet.</p>
+            </div>
+            <div class="features-grid">
+                <!-- Card 1 -->
+                <div class="feature-card fade-in">
+                    <div class="icon-box"><i class="fas fa-robot"></i></div>
+                    <h3>AI-Powered Sorting</h3>
+                    <p>Automated waste classification using computer vision to separate recyclables with 99% accuracy.
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="feature-card fade-in">
+                    <div class="icon-box"><i class="fas fa-route"></i></div>
+                    <h3>Route Optimization</h3>
+                    <p>Dynamic collection routes based on real-time bin fill levels, reducing fuel consumption.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="feature-card fade-in">
+                    <div class="icon-box"><i class="fas fa-wifi"></i></div>
+                    <h3>IoT Sensor Integration</h3>
+                    <p>Smart sensors monitor fill levels, temperature, and location 24/7.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="feature-card fade-in">
+                    <div class="icon-box"><i class="fas fa-chart-line"></i></div>
+                    <h3>Real-time Analytics</h3>
+                    <p>Comprehensive dashboard for tracking waste generation and diversion metrics.</p>
+                </div>
+                <!-- Card 5 -->
+                <div class="feature-card fade-in">
+                    <div class="icon-box"><i class="fas fa-leaf"></i></div>
+                    <h3>Carbon Credit Rewards</h3>
+                    <p>Earn tokenized rewards for verifiable carbon emission reductions.</p>
+                </div>
+                <!-- Card 6 -->
+                <div class="feature-card fade-in">
+                    <div class="icon-box"><i class="fas fa-users"></i></div>
+                    <h3>Community Impact</h3>
+                    <p>Transparent reporting tools to engage communities and stakeholders.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Preview Section -->
+    <section id="dashboard" class="section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 data-i18n="section_dashboard_title">Live Dashboard Preview</h2>
+                <p data-i18n="section_dashboard_desc">Monitor efficiency and impact in real-time.</p>
+                <a href="auth.html" class="btn btn-primary glow-effect" style="margin-top: 1rem;"
+                    data-i18n="preview_login_btn">Login to my Dashboard</a>
+            </div>
+            <div class="dashboard-mockup fade-in">
+                <div class="dashboard-header">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <div class="address-bar">smartwaste.ai/dashboard</div>
+                </div>
+                <div class="dashboard-body">
+                    <div class="dash-sidebar">
+                        <div class="dash-item active"></div>
+                        <div class="dash-item"></div>
+                        <div class="dash-item"></div>
+                        <div class="dash-item"></div>
+                    </div>
+                    <div class="dash-content">
+                        <!-- Top Row: Metrics -->
+                        <div class="dashboard-row top-row">
+                            <div class="metric-card glow-card">
+                                <h5>Monthly Loss (MAD)</h5>
+                                <div class="metric-value">12,450 <span class="currency">MAD</span></div>
+                                <div class="metric-trend negative"><i class="fas fa-arrow-up"></i> 2.4% vs last month
+                                </div>
+                            </div>
+                            <div class="metric-card glow-card">
+                                <h5>Waste Ratio %</h5>
+                                <div class="metric-value">15.8%</div>
+                                <div class="metric-trend positive"><i class="fas fa-arrow-down"></i> 1.2% saved</div>
+                            </div>
+                            <div class="metric-card glow-card warning">
+                                <h5>Critical Item</h5>
+                                <div class="metric-value">Tomatoes</div>
+                                <div class="metric-trend">High Spoilage Rate</div>
+                            </div>
+                        </div>
+
+                        <!-- Middle Row: Chart -->
+                        <div class="dashboard-row middle-row">
+                            <div class="chart-container glass-panel">
+                                <div class="chart-header">
+                                    <h4>Waste Trends Analysis</h4>
+                                    <div class="chart-actions">
+                                        <button class="active">Weekly</button>
+                                        <button>Monthly</button>
+                                    </div>
+                                </div>
+                                <canvas id="wasteTrendChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Row: AI Recommendation -->
+                        <div class="dashboard-row bottom-row">
+                            <div class="ai-recommendation-card glass-panel flex-row">
+                                <div class="ai-icon">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div class="ai-content">
+                                    <h4>AI Smart Recommendation</h4>
+                                    <p class="typing-text">"Based on consumption patterns, reduce <strong>Fish
+                                            production by 20%</strong> tomorrow to minimize waste."</p>
+                                </div>
+                                <div class="ai-action">
+                                    <button class="btn btn-sm btn-primary">Apply</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="how-it-works" class="section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 data-i18n="section_process_title">How It Works</h2>
+                <p data-i18n="section_process_desc">Seamless integration from bin to recycling plant.</p>
+            </div>
+            <div class="process-timeline">
+                <div class="process-step fade-in">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Scan</h3>
+                        <p>AI cameras identify waste type instantly.</p>
+                    </div>
+                </div>
+                <div class="process-step fade-in">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Analyze</h3>
+                        <p>Data is processed to determine recyclability.</p>
+                    </div>
+                </div>
+                <div class="process-step fade-in">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Collect</h3>
+                        <p>Smart bins notify trucks when full.</p>
+                    </div>
+                </div>
+                <div class="process-step fade-in">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Recycle</h3>
+                        <p>Material is sorted and processed efficiently.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Trusted Partners</h2>
+            </div>
+            <div class="logo-marquee">
+                <div class="marquee-content">
+                    <span><i class="fab fa-envira"></i> EcoCorp</span>
+                    <span><i class="fas fa-leaf"></i> GreenTech</span>
+                    <span><i class="fas fa-city"></i> UrbanFlow</span>
+                    <span><i class="fas fa-globe-americas"></i> Planeta</span>
+                    <span><i class="fas fa-industry"></i> InduRecycle</span>
+                    <!-- Duplicate for infinite scroll -->
+                    <span><i class="fab fa-envira"></i> EcoCorp</span>
+                    <span><i class="fas fa-leaf"></i> GreenTech</span>
+                    <span><i class="fas fa-city"></i> UrbanFlow</span>
+                    <span><i class="fas fa-globe-americas"></i> Planeta</span>
+                    <span><i class="fas fa-industry"></i> InduRecycle</span>
+                </div>
+            </div>
+
+            <div class="testimonial-slider fade-in">
+                <div class="testimonial-card">
+                    <p>"SmartWaste AI reduced our collection costs by 40% in just three months. The analytics are a game
+                        changer."</p>
+                    <div class="author">
+                        <img src="https://ui-avatars.com/api/?name=Sarah+Connor&background=10b981&color=fff"
+                            alt="Sarah">
+                        <div>
+                            <h5>Sarah Connor</h5>
+                            <span>City Manager, Skyline Metro</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 data-i18n="section_faq_title">Frequently Asked Questions</h2>
+            </div>
+            <div class="accordion">
+                <div class="accordion-item fade-in">
+                    <div class="accordion-header">
+                        How does the AI differentiation work?
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="accordion-body">
+                        Our proprietary computer vision models are trained on millions of waste images to identify
+                        materials with over 99% accuracy in milliseconds.
+                    </div>
+                </div>
+                <div class="accordion-item fade-in">
+                    <div class="accordion-header">
+                        Is the hardware durable for outdoor use?
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="accordion-body">
+                        Yes, our smart sensors and bins are IP67 rated, weather-resistant, and tamper-proof, designed to
+                        withstand harsh urban environments.
+                    </div>
+                </div>
+                <div class="accordion-item fade-in">
+                    <div class="accordion-header">
+                        Can I integrate this with existing fleet management software?
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="accordion-body">
+                        Absolutely. We offer a robust API that integrates seamlessly with major fleet management and
+                        city infrastructure systems.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-col">
+                <h3 class="logo"><i class="fas fa-recycle"></i> SmartWaste AI</h3>
+                <p>Building a cleaner future, one smart bin at a time.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">Hardware</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">API</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Stay Updated</h4>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SmartWaste AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+
+        :root[dir="rtl"] {
+            font-family: 'Cairo', 'Inter', sans-serif;
+        }
+
+        :root[dir="rtl"] .hero-content {
+            text-align: right;
+        }
+    </style>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

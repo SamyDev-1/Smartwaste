@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SmartWaste AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Auth Specific Styles */
+        body {
+            /* Reuse variables from style.css */
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        #auth-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: radial-gradient(circle at top left, rgba(16, 185, 129, 0.1), transparent 40%);
+        }
+
+        .auth-container {
+            background: var(--card-bg);
+            border-radius: 1rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            max-width: 450px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            z-index: 50;
+            /* Ensure it's above background elements */
+        }
+
+        .auth-tabs {
+            display: flex;
+            background: rgba(0, 0, 0, 0.05);
+            position: relative;
+            z-index: 51;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--secondary-light);
+            transition: var(--transition);
+            border-bottom: 2px solid transparent;
+            position: relative;
+            /* Support z-index */
+            cursor: pointer !important;
+            /* Force pointer */
+            z-index: 52;
+        }
+
+        .auth-tab.active {
+            color: var(--primary-color);
+            background: var(--card-bg);
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .auth-content {
+            padding: 2rem;
+        }
+
+        .auth-form {
+            display: none;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .auth-form.active {
+            display: flex;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            border: 1px solid #d1d5db;
+            background: rgba(255, 255, 255, 0.8);
+            font-family: inherit;
+        }
+
+        body.dark-mode .form-group input {
+            background: rgba(0, 0, 0, 0.2);
+            border-color: #4b5563;
+            color: white;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .auth-footer {
+            margin-top: 1rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--secondary-light);
+        }
+
+        .auth-footer a {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+    </style>
+    <style>
+        /* Multi-step Form Styles */
+        .progressbar-wrapper {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .progressbar {
+            counter-reset: step;
+            display: flex;
+            justify-content: space-between;
+            padding: 0;
+            list-style: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Progress Bar Line Background */
+        .progressbar::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #e0e0e0;
+            z-index: -1;
+            transform: translateY(-50%);
+        }
+
+        .progressbar li {
+            position: relative;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--secondary-light);
+            font-weight: 500;
+            width: 33.33%;
+        }
+
+        .progressbar li::before {
+            content: counter(step);
+            counter-increment: step;
+            width: 30px;
+            height: 30px;
+            line-height: 28px;
+            border: 2px solid #e0e0e0;
+            display: block;
+            text-align: center;
+            margin: 0 auto 10px auto;
+            border-radius: 50%;
+            background-color: white;
+            color: var(--secondary-light);
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        /* Active Step Styles */
+        .progressbar li.active {
+            color: var(--primary-color);
+        }
+
+        .progressbar li.active::before {
+            border-color: var(--primary-color);
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+        }
+
+        /* Completed Step Styles */
+        .progressbar li.completed::before {
+            content: '\f00c';
+            /* FontAwesome Check */
+            font-family: 'Font Awesome 5 Free';
+            border-color: var(--primary-color);
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .form-step {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .form-step.active {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn-prev {
+            background-color: #f3f4f6;
+            color: #4b5563;
+        }
+
+        .btn-prev:hover {
+            background-color: #e5e7eb;
+        }
+
+        /* Validation Styles */
+        .form-group.error input,
+        .form-group.error select {
+            border-color: #ef4444;
+            background-color: rgba(239, 68, 68, 0.05);
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+    </style>
+</head>
+
+<body class="light-mode">
+    <!-- Navigation (Simplified) -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-recycle"></i> SmartWaste AI
+            </a>
+            <div class="nav-actions">
+                <button id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section id="auth-section">
+        <div class="auth-container fade-in visible">
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-target="login">Login</div>
+                <div class="auth-tab" data-target="signup">Sign Up</div>
+            </div>
+
+            <div class="auth-content">
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form active">
+                    <div class="section-header" style="margin-bottom: 1rem; text-align: left;">
+                        <h2 style="font-size: 1.8rem;">Welcome Back</h2>
+                        <p style="font-size: 0.9rem;">Access your waste analytics dashboard.</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" placeholder="name@company.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" id="login-btn" class="btn btn-primary glow-effect"
+                        style="width: 100%; cursor: pointer; position: relative; z-index: 10;">Sign In</button>
+                    <div class="auth-footer">
+                        <a href="#">Forgot password?</a>
+                    </div>
+                </form>
+
+                <!-- Sign Up Form -->
+                <!-- Multi-step Sign Up Form -->
+                <form id="signup-form" class="auth-form" novalidate>
+                    <div class="progressbar-wrapper">
+                        <ul class="progressbar">
+                            <li class="active">Company</li>
+                            <li>Contact</li>
+                            <li>Review</li>
+                        </ul>
+                    </div>
+
+                    <!-- Step 1: Company Details -->
+                    <div class="form-step active" data-step="1">
+                        <div class="section-header" style="margin-bottom: 0.5rem; text-align: left;">
+                            <h2 style="font-size: 1.5rem;">Business Profile</h2>
+                            <p style="font-size: 0.85rem;">Tell us about your organization.</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="company-name">Company Legal Name *</label>
+                            <input type="text" id="company-name" placeholder="e.g. Green Catering Ltd." required>
+                            <span class="error-message">Company name is required.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tax-id">Tax ID / VAT Number *</label>
+                            <input type="text" id="tax-id" placeholder="e.g. US-123456789" required>
+                            <span class="error-message">Valid Tax ID is required.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="industry-type">Industry Type</label>
+                            <select id="industry-type"
+                                style="padding: 0.75rem; border-radius: 0.5rem; border: 1px solid #d1d5db; width: 100%;">
+                                <option value="catering">Large-scale Catering</option>
+                                <option value="restaurant">Restaurant Chain</option>
+                                <option value="hotel">Hotel / Hospitality</option>
+                                <option value="retail">Food Retail / Grocery</option>
+                                <option value="waste_mgmt">Waste Management Firm</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <button type="button" class="btn btn-primary glow-effect btn-next" onclick="nextStep(1)">Next
+                            Step</button>
+                    </div>
+
+                    <!-- Step 2: Contact Person -->
+                    <div class="form-step" data-step="2">
+                        <div class="section-header" style="margin-bottom: 0.5rem; text-align: left;">
+                            <h2 style="font-size: 1.5rem;">Contact Details</h2>
+                            <p style="font-size: 0.85rem;">Who is the primary account holder?</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-name">Full Name *</label>
+                            <input type="text" id="contact-name" placeholder="John Doe" required>
+                            <span class="error-message">Full name is required.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-email">Work Email *</label>
+                            <input type="email" id="contact-email" placeholder="name@company.com" required>
+                            <span class="error-message">Please enter a valid work email.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-password">Password *</label>
+                            <input type="password" id="contact-password" placeholder="••••••••" minlength="8" required>
+                            <span class="error-message">Password must be at least 8 characters.</span>
+                        </div>
+
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-prev" style="flex: 1; border: 1px solid #d1d5db;"
+                                onclick="prevStep(2)">Back</button>
+                            <button type="button" class="btn btn-primary glow-effect btn-next" style="flex: 1;"
+                                onclick="nextStep(2)">Next Step</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Operations & Review -->
+                    <div class="form-step" data-step="3">
+                        <div class="section-header" style="margin-bottom: 0.5rem; text-align: left;">
+                            <h2 style="font-size: 1.5rem;">Operations Scale</h2>
+                            <p style="font-size: 0.85rem;">Help us tailor your dashboard experience.</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Daily Waste Volume (Approx)</label>
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                <label
+                                    style="display: flex; align-items: center; gap: 0.5rem; font-weight: normal; font-size: 0.9rem;">
+                                    <input type="radio" name="scale" value="small" checked>
+                                    < 50 kg/day </label>
+                                        <label
+                                            style="display: flex; align-items: center; gap: 0.5rem; font-weight: normal; font-size: 0.9rem;">
+                                            <input type="radio" name="scale" value="medium"> 50 - 200 kg/day
+                                        </label>
+                                        <label
+                                            style="display: flex; align-items: center; gap: 0.5rem; font-weight: normal; font-size: 0.9rem;">
+                                            <input type="radio" name="scale" value="large"> > 200 kg/day
+                                        </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group"
+                            style="flex-direction: row; align-items: flex-start; gap: 0.5rem; margin-top: 0.5rem;">
+                            <input type="checkbox" id="terms" style="width: auto; margin-top: 0.2rem;" required>
+                            <label for="terms" style="font-size: 0.8rem; line-height: 1.4;">I agree to the <a href="#"
+                                    style="color: var(--primary-color);">Terms of Service</a> and <a href="#"
+                                    style="color: var(--primary-color);">Privacy Policy</a>.</label>
+                        </div>
+                        <span id="terms-error" class="error-message" style="margin-top: -0.5rem;">You must agree to the
+                            terms.</span>
+
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-prev" style="flex: 1; border: 1px solid #d1d5db;"
+                                onclick="prevStep(3)">Back</button>
+                            <button type="submit" class="btn btn-primary glow-effect" style="flex: 1;">Create
+                                Account</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container padding-1" style="text-align: center; padding-bottom: 2rem;">
+            <p>&copy; 2026 SmartWaste AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Logic (Reused)
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        const icon = themeToggle.querySelector('i');
+
+        if (localStorage.getItem('theme') === 'dark') {
+            body.classList.add('dark-mode');
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            if (body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Tab Logic
+        const tabs = document.querySelectorAll('.auth-tab');
+        const forms = document.querySelectorAll('.auth-form');
+
+        function switchTab(tabId) {
+            // Update tabs
+            tabs.forEach(t => t.classList.remove('active'));
+            document.querySelector(`.auth-tab[data-target="${tabId}"]`).classList.add('active');
+
+            // Update forms
+            forms.forEach(f => f.classList.remove('active'));
+            if (tabId === 'login') {
+                document.getElementById('login-form').classList.add('active');
+            } else {
+                document.getElementById('signup-form').classList.add('active');
+            }
+        }
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                switchTab(tab.dataset.target);
+            });
+        });
+
+        // Check URL for tab param
+        const urlParams = new URLSearchParams(window.location.search);
+        const tabParam = urlParams.get('tab');
+        if (tabParam === 'signup') {
+            switchTab('signup');
+        }
+
+        // Form Submission (Mock)
+        // Form Submission (Mock)
+        document.querySelector('#login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = 'Processing...';
+
+            setTimeout(() => {
+                alert('Login Successful!');
+                btn.innerText = originalText;
+                window.location.href = 'dashboard.html';
+            }, 1000);
+        });
+
+        // Multi-step Logic
+        const totalSteps = 3;
+
+        function updateProgressBar(step) {
+            const progressItems = document.querySelectorAll('.progressbar li');
+            progressItems.forEach((item, index) => {
+                if (index < step) {
+                    item.classList.add('active');
+                    if (index < step - 1) {
+                        item.classList.add('completed');
+                    } else {
+                        item.classList.remove('completed');
+                    }
+                } else {
+                    item.classList.remove('active', 'completed');
+                }
+            });
+        }
+
+        function validateStep(step) {
+            let isValid = true;
+            const currentStepEl = document.querySelector(`.form-step[data-step="${step}"]`);
+            const inputs = currentStepEl.querySelectorAll('input[required], select[required]');
+
+            inputs.forEach(input => {
+                const formGroup = input.parentElement;
+                if (!input.checkValidity()) {
+                    isValid = false;
+                    formGroup.classList.add('error');
+                } else {
+                    formGroup.classList.remove('error');
+                }
+
+                // Real-time validation clear
+                input.addEventListener('input', () => {
+                    if (input.checkValidity()) {
+                        input.parentElement.classList.remove('error');
+                    }
+                });
+            });
+
+            return isValid;
+        }
+
+        function showStep(step) {
+            document.querySelectorAll('.form-step').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.querySelector(`.form-step[data-step="${step}"]`).classList.add('active');
+            updateProgressBar(step);
+        }
+
+        window.nextStep = function (currentStep) {
+            if (validateStep(currentStep)) {
+                if (currentStep < totalSteps) {
+                    showStep(currentStep + 1);
+                }
+            }
+        };
+
+        window.prevStep = function (currentStep) {
+            if (currentStep > 1) {
+                showStep(currentStep - 1);
+            }
+        };
+
+        // Handle Signup Submission
+        document.querySelector('#signup-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Validate Terms on last step
+            const terms = document.getElementById('terms');
+            if (!terms.checked) {
+                document.getElementById('terms-error').style.display = 'block';
+                return;
+            } else {
+                document.getElementById('terms-error').style.display = 'none';
+            }
+
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            btn.innerText = 'Creating Account...';
+            btn.disabled = true;
+
+            // Collect Data (Mock)
+            const company = document.getElementById('company-name').value;
+            const contact = document.getElementById('contact-name').value;
+
+            setTimeout(() => {
+                alert(`Welcome aboard, ${contact}! Your company "${company}" has been registered.`);
+                btn.innerText = originalText;
+                btn.disabled = false;
+                window.location.href = 'dashboard.html';
+            }, 1500);
+        });
+    </script>
+</body>
+
+</html>
